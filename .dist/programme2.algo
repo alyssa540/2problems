@@ -1,0 +1,31 @@
+ALGORITHM programme2
+VAR
+    v1 : ARRAY_OF INTEGER[n];
+    v2 : ARRAY_OF INTEGER[n];
+    i : INTEGER;
+BEGIN
+    read(v1);
+    read(v2);
+    ps=(dot_product(v1,v2));
+    write(ps);
+    FOR i FROM 1 TO n STEP step  DO
+        if ps==0 then
+            write("Orthogonal");
+        else
+            write("Not Orthogonal");
+        end if
+    END_FOR
+    
+END
+FUNCTION dot_product(v1,v2) : INTEGER
+VAR
+    i : INTEGER;
+    dot_product : INTEGER;
+BEGIN
+    
+    dot_product := 0;
+    FOR i FROM 1 TO len(v1) STEP step DO
+        dot_product := dot_product + (v1[i] * v2[i]);
+    END_FOR
+
+END
